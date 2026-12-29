@@ -46,7 +46,9 @@ How reports are collected and checked: https://theownersay.com/methodology
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use it for anything, with credit and a link to https://theownersay.com/data.
 
-> theOwnerSay (2026). The Owner Complaint Index. https://theownersay.com/data
+> theOwnerSay (2026). The Owner Complaint Index. https://doi.org/10.5281/zenodo.25736926
+
+Live page, https://theownersay.com/data
 
 ## Updates
 
