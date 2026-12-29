@@ -4,6 +4,8 @@ What do people complain about after they buy something? This dataset counts it, 
 
 Live page with charts: **https://theownersay.com/data**
 
+![Share of owner reports that complain about durability, one dot per model, by category](durability-by-model.png)
+
 ## A few things in it
 
 - Reliability is the top complaint in 36% of owner reports on single-serve coffee makers, the highest share of any category.
@@ -26,6 +28,8 @@ Live page with charts: **https://theownersay.com/data**
 | `category_share` | The same share over every product in the category |
 | `counted_on` | Date of the count |
 
+`chart.py` draws the image above from the CSV, with no dependencies.
+
 The same rows as JSON: https://theownersay.com/data/owner-complaint-index.json
 
 ## How to read it
@@ -33,6 +37,7 @@ The same rows as JSON: https://theownersay.com/data/owner-complaint-index.json
 - These are shares of reports, not failure rates. People write more when something goes wrong, so 30% does not mean three in ten units break. Compare products with each other, since the same bias touches all of them.
 - A report is what one or more owners described in a public discussion. The texts are not included here, only the counts.
 - Reports are sorted by topic automatically, so a single row can be off by a report or two. Shares on products with fewer than 30 reports move a lot.
+- Newer models have had less time to break, so a low share on a recent product says less than the same share on an old one.
 - Products with fewer than 10 reports are left out.
 
 How reports are collected and checked: https://theownersay.com/methodology
