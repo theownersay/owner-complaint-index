@@ -32,6 +32,16 @@ Live page with charts: **https://theownersay.com/data**
 
 The same rows as JSON: https://theownersay.com/data/owner-complaint-index.json
 
+## Ask from an assistant
+
+Claude, ChatGPT, Copilot and other MCP clients can look a product up directly. Add this address as a connector. It is read only, free and needs no account.
+
+```
+https://theownersay.com/mcp
+```
+
+Four tools: `find_products`, `product_problems`, `fewest_complaints` and `list_categories`. `server.json` is the entry in the official MCP Registry (`com.theownersay/owner-complaints`).
+
 ## How to read it
 
 - These are shares of reports, not failure rates. People write more when something goes wrong, so 30% does not mean three in ten units break. Compare products with each other, since the same bias touches all of them.
