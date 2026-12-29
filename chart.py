@@ -14,18 +14,20 @@ for o in out: print(o[0],round(o[1],2),len(o[2]),o[2][0],o[2][-1])
 n=sum(len(o[2]) for o in out); rep=sum(d[2] for o in out for d in o[2]); print(len(out),n,rep)
 def short(t):
     t=re.sub(r'\b(Espresso Machine|Coffee Maker|Coffee Grinder|Single Serve|Air Fryer|Robot Vacuum|Running Shoe|Running Watch|Rice Cooker|Ice Cream Maker|Blender|Air Purifier|Office Chair|Chair|Food Processor|Stand Mixer|Toaster Oven|Standing Desk|Milk Frother|Water Flosser|Stick Vacuum|Conical Burr|Cordless|Smart|Machine|with .*|Personal|Ergonomic|Espresso|Electric|Grinder|Coffee)\b','',t); t=re.sub(r'\s+',' ',t).strip(' ,-'); return t if len(t)<=30 else t[:29].rsplit(' ',1)[0]
-W=1660; L0=300; R0=960; top=280; rh=58; mx=0.65
+W=1660; L0=300; R0=960; top=312; rh=58; mx=0.65
 x=lambda v:L0+(R0-L0)*v/mx
 H=top+rh*len(out)+130
 s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" font-family="Public Sans, Inter, system-ui, sans-serif"><rect width="100%" height="100%" fill="#fcfcfb"/>']
 t=lambda X,Y,txt,size=20,fill="#0b0b0b",w=400,a="start":s.append(f'<text x="{X}" y="{Y}" font-size="{size}" fill="{fill}" font-weight="{w}" text-anchor="{a}">{html.escape(txt)}</text>')
 t(48,72,"Same kind of product, very different durability complaints",38,w=700)
 t(48,110,f"Share of owner reports that complain about durability. One dot per model, {n} models with 30 reports or more.",22,"#52514e")
-t(48,141,"People write more when something goes wrong, so compare the dots with each other. These are not failure rates.",22,"#52514e")
-t(x(0),235,"0%",18,"#898781",a="middle")
-for v in (.2,.4,.6): t(x(v),235,f"{int(v*100)}%",18,"#898781",a="middle")
-t(48,172,"Newer models have also had less time to break.",22,"#52514e")
-t(1000,235,"Fewest complaints",18,"#898781"); t(1300,235,"Most complaints",18,"#898781")
+t(48,141,"Rows go from the widest gap between models to the narrowest, not from the most complaints to the fewest.",22,"#52514e")
+t(48,172,"People write more when something goes wrong, so compare the dots with each other. These are not failure rates.",22,"#52514e")
+t(48,267,"Widest gap first",18,"#898781")
+t(x(0),267,"0%",18,"#898781",a="middle")
+for v in (.2,.4,.6): t(x(v),267,f"{int(v*100)}%",18,"#898781",a="middle")
+t(48,203,"Newer models have also had less time to break.",22,"#52514e")
+t(1000,267,"Fewest complaints",18,"#898781"); t(1300,267,"Most complaints",18,"#898781")
 for v in (0,.2,.4,.6): s.append(f'<line x1="{x(v)}" x2="{x(v)}" y1="{top-30}" y2="{top+rh*len(out)-20}" stroke="#e1e0d9" stroke-width="1"/>')
 for i,(c,m,L) in enumerate(out):
     y=top+rh*i+4
